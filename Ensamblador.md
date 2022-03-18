@@ -47,7 +47,7 @@ Escribiendo y cargando los datos de las posiciones para pasarlos al puero Tx UAR
       CALL   tx_uart
 ```
 Transmisión UART para comunicación serial
-```psm
+```E
     INPUT               EstadoTX,         PuertoLeeListoTX
     COMPARE		EstadoTX,         02
     JUMP		Z,                tx_uart
