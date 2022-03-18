@@ -37,7 +37,7 @@ Declaración de puertos
       CONSTANT    PuertoDatoRXLeido,         15
       CONSTANT    PuertoSalida,              80
 ```
-Escribiendo y cargando los datos de las posiciones para pasarlos al puero Tx UART para la transmisión de datos seriales
+Escribiendo y cargando los datos de las posiciones para pasarlos al puerto Tx UART para la transmisión de datos seriales
 ```C
       INPUT  RegistroEntradaXMSB,   PuertoEntradaXMSB
       LOAD   DatoSerial,            RegistroEntradaXMSB
