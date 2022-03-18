@@ -21,6 +21,36 @@ Registros de los puertos del módulo UART
 	NAMEREG     s8,         EstadoRX
 	NAMEREG     s9,         LeidoRX
 ```
-
+Declaración de puertos
 ```C
+      CONSTANT    PuertoEntradaXLSB,         41
+      CONSTANT    PuertoEntradaXMSB,         42
+      CONSTANT    PuertoEntradaYLSB,         43
+      CONSTANT    PuertoEntradaYMSB,         44
+      CONSTANT    PuertoEntradaZLSB,         45
+      CONSTANT    PuertoEntradaZMSB,         46
+
+      CONSTANT    PuertoLeeListoTX,          11
+      CONSTANT    PuertoEscribeDatoTX,       12
+      CONSTANT    PuertoLeeDatoRX,           13
+      CONSTANT    PuertoDatoListoRX,         14
+      CONSTANT    PuertoDatoRXLeido,         15
+      CONSTANT    PuertoSalida,              80
+```
+Escribiendo y cargando los datos de las posiciones para pasarlos al puero Tx UART para la transmisión de datos seriales
+```C
+      INPUT  RegistroEntradaXMSB,   PuertoEntradaXMSB
+      LOAD   DatoSerial,            RegistroEntradaXMSB
+      CALL   tx_uart
+      INPUT  RegistroEntradaXLSB,   PuertoEntradaXLSB
+      LOAD   DatoSerial,            RegistroEntradaXLSB
+      CALL   tx_uart
+```
+Transimisión UART para comunicación serial
+```C
+    INPUT               EstadoTX,         PuertoLeeListoTX
+    COMPARE		EstadoTX,         02
+    JUMP		Z,                tx_uart
+    OUTPUT		DatoSerial,       PuertoEscribeDatoTX
+    RETURN
 ```
