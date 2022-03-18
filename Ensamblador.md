@@ -46,8 +46,8 @@ Escribiendo y cargando los datos de las posiciones para pasarlos al puero Tx UAR
       LOAD   DatoSerial,            RegistroEntradaXLSB
       CALL   tx_uart
 ```
-Transimisión UART para comunicación serial
-```C
+Transmisión UART para comunicación serial
+```psm
     INPUT               EstadoTX,         PuertoLeeListoTX
     COMPARE		EstadoTX,         02
     JUMP		Z,                tx_uart
